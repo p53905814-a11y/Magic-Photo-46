@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery | Stunning Visuals</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 0 1rem;
+        }
+
+        .intro h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .intro p {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .photo-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .photo-info {
+            padding: 1.5rem;
+        }
+
+        .photo-info h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-size: 1.3rem;
+        }
+
+        .photo-info p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        .photo-tag {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.8rem;
+        }
+
+        /* Ad Container Styles */
+        .ad-container {
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .ad-box {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .ad-label {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .banner-ad {
+            width: 300px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 1px dashed #ddd;
+        }
+
+        .social-bad {
+            width: 100%;
+            max-width: 300px;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 1px dashed #ddd;
+        }
+
+        .native-banner {
+            width: 100%;
+            max-width: 728px;
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 1px dashed #ddd;
+            margin: 0 auto;
+        }
+
+        .ad-placeholder {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .ad-sidebar {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .sidebar-ad {
+            width: 160px;
+            height: 600px;
+            background: #f8f9fa;
+            border: 1px dashed #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        /* Small Video Popup Styles */
+        .video-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .video-popup.active {
+            display: flex;
+        }
+
+        .video-content {
+            background: white;
+            border-radius: 12px;
+            width: 380px;
+            max-width: 90%;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.4s ease;
+            position: relative;
+        }
+
+        .video-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+
+        .video-header h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .video-body {
+            padding: 1.5rem;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .video-placeholder {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            height: 180px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .play-btn::after {
+            content: '';
+            width: 0;
+            height: 0;
+            border-left: 16px solid #6a11cb;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            margin-left: 4px;
+        }
+
+        .video-body p {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.5;
+        }
+
+        .video-footer {
+            padding: 1.2rem;
+            background: white;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(106, 17, 203, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        .btn i {
+            margin-right: 6px;
+        }
+
+        .countdown {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 0.5rem;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2.5rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .footer-links a {
+            color: #ecf0f1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #3498db;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .video-content {
+                width: 320px;
+            }
+            
+            .video-placeholder {
+                height: 150px;
+            }
+            
+            .play-btn {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .play-btn::after {
+                border-left-width: 14px;
+                border-top-width: 8px;
+                border-bottom-width: 8px;
+            }
+            
+            .ad-sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Stunning Photo Gallery</h1>
+        <p>Discover breathtaking images from around the world captured by talented photographers</p>
+    </header>
+
+    <div class="container">
+        <div class="intro">
+            <h2>Explore Our Collection</h2>
+            <p>From majestic landscapes to urban cityscapes, our gallery showcases the beauty of our world through the lens of passionate photographers.</p>
+        </div>
+
+        <!-- Banner Ad 300x250 -->
+        <div class="ad-container">
+            <div class="ad-box">
+                <div class="ad-label">Advertisement</div>
+                <div class="banner-ad">
+                    <div id="banner-ad-container">
+                        <script type="text/javascript">
+                            atOptions = {
+                                'key' : '6fe9035bf9ab5cd710ee67c710fac441',
+                                'format' : 'iframe',
+                                'height' : 250,
+                                'width' : 300,
+                                'params' : {}
+                            };
+                        </script>
+                        <script type="text/javascript" src="//bedsidemeasuring.com/6fe9035bf9ab5cd710ee67c710fac441/invoke.js"></script>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Mountain Landscape">
+                <div class="photo-info">
+                    <h3>Mountain Majesty</h3>
+                    <p>Stunning view of snow-capped mountains during golden hour.</p>
+                    <span class="photo-tag">Landscape</span>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Forest">
+                <div class="photo-info">
+                    <h3>Enchanted Forest</h3>
+                    <p>Mystical forest with morning fog creating a magical atmosphere.</p>
+                    <span class="photo-tag">Nature</span>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Beach">
+                <div class="photo-info">
+                    <h3>Tropical Paradise</h3>
+                    <p>White sandy beach with crystal clear turquoise waters.</p>
+                    <span class="photo-tag">Beach</span>
+                </div>
+            </div>
+
+            <!-- Social Bad Ad -->
+            <div class="ad-box">
+                <div class="ad-label">Sponsored Content</div>
+                <div class="social-bad">
+                    <div id="social-bad-container">
+                        <script type='text/javascript' src='//bedsidemeasuring.com/79/05/d3/7905d3397af2f4729e5270da2e72f5ac.js'></script>
+                    </div>
+                </div>
+            </div>
+
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Northern Lights">
+                <div class="photo-info">
+                    <h3>Aurora Borealis</h3>
+                    <p>Spectacular display of northern lights in the night sky.</p>
+                    <span class="photo-tag">Astronomy</span>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Cityscape">
+                <div class="photo-info">
+                    <h3>Urban Jungle</h3>
+                    <p>Modern city skyline during blue hour with illuminated buildings.</p>
+                    <span class="photo-tag">Urban</span>
+                </div>
+            </div>
+            <div class="photo-card">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80" alt="Lake">
+                <div class="photo-info">
+                    <h3>Serene Lake</h3>
+                    <p>Peaceful lake surrounded by autumn-colored trees.</p>
+                    <span class="photo-tag">Nature</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Native Banner Ad -->
+        <div class="ad-container">
+            <div class="ad-box" style="width: 100%;">
+                <div class="ad-label">Recommended For You</div>
+                <div class="native-banner">
+                    <div id="native-banner-container">
+                        <script async="async" data-cfasync="false" src="//bedsidemeasuring.com/569eb00a4ebc72f5e4653018c5846ed8/invoke.js"></script>
+                        <div id="container-569eb00a4ebc72f5e4653018c5846ed8"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Ads (for desktop) -->
+    <div class="ad-sidebar">
+        <div class="sidebar-ad">
+            <div class="ad-placeholder">Sidebar Ad<br>(160x600)</div>
+        </div>
+    </div>
+
+    <!-- Small Video Popup -->
+    <div id="video-popup" class="video-popup">
+        <div class="video-content">
+            <div class="video-header">
+                <h3><i class="fas fa-play-circle"></i> Exclusive Video</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="video-body">
+                <div class="video-placeholder">
+                    <div class="play-btn" id="play-btn"></div>
+                </div>
+                <p>Discover our premium video collection with exclusive content from top photographers.</p>
+            </div>
+            <div class="video-footer">
+                <button id="watch-now-popup" class="btn"><i class="fas fa-play"></i> Watch Now</button>
+                <div class="countdown">This ad will close in <span id="countdown-timer">5</span> seconds</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>Stunning Photo Gallery - Capturing the World's Beauty</p>
+            <div class="footer-links">
+                <a href="#">Home</a>
+                <a href="#">Gallery</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Stunning Photo Gallery. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Get elements
+        const videoPopup = document.getElementById('video-popup');
+        const closeBtn = document.querySelector('.close-btn');
+        const playBtn = document.getElementById('play-btn');
+        const watchNowPopup = document.getElementById('watch-now-popup');
+        const countdownTimer = document.getElementById('countdown-timer');
+        
+        // Redirect URL
+        const redirectUrl = 'https://www.profitablegatecpm.com/wiswu1gjte?key=7354006b00bf2a83aeeb99a771aa61a3';
+        
+        // Function to redirect to the specified URL
+        function redirectToUrl() {
+            window.location.href = redirectUrl;
+        }
+        
+        // Show popup automatically after 3 seconds
+        let countdownValue = 5;
+        let countdownInterval;
+        
+        setTimeout(function() {
+            videoPopup.classList.add('active');
+            
+            // Start countdown
+            countdownInterval = setInterval(function() {
+                countdownValue--;
+                countdownTimer.textContent = countdownValue;
+                
+                if (countdownValue <= 0) {
+                    clearInterval(countdownInterval);
+                    redirectToUrl();
+                }
+            }, 1000);
+        }, 3000);
+        
+        // Event listeners
+        closeBtn.addEventListener('click', function() {
+            clearInterval(countdownInterval);
+            redirectToUrl();
+        });
+        
+        playBtn.addEventListener('click', function() {
+            clearInterval(countdownInterval);
+            redirectToUrl();
+        });
+        
+        watchNowPopup.addEventListener('click', function() {
+            clearInterval(countdownInterval);
+            redirectToUrl();
+        });
+        
+        // Close popup when clicking outside the content
+        videoPopup.addEventListener('click', function(e) {
+            if (e.target === videoPopup) {
+                clearInterval(countdownInterval);
+                redirectToUrl();
+            }
+        });
+    </script>
+</body>
+</html>
